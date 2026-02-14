@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'tenant_profile_page.dart';
-import 'room_management_page.dart'; // Ensure this file exists for room availability
+import 'room_management_page.dart'; 
+import 'add_tenant_page.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -16,17 +17,24 @@ class DashboardPage extends StatelessWidget {
         backgroundColor: primaryNavy,
         title: const Text("Property Dashboard", style: TextStyle(color: Colors.white)),
         actions: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.add, color: Colors.white))
+          // UPDATED: Navigation for the Add Button
+          IconButton(
+            icon: const Icon(Icons.add, color: Colors.white),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AddTenantPage()),
+              );
+            }, 
+          )
         ],
       ),
       body: Column(
         children: [
-          // Summary Cards Section
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Row(
               children: [
-                // Unpaid Card - Can be linked to a filtered list later
                 _buildSummaryCard(
                   "TENANT UNPAID", 
                   "3 Tenants", 
@@ -37,8 +45,6 @@ class DashboardPage extends StatelessWidget {
                   },
                 ),
                 const SizedBox(width: 12),
-                
-                // Room Availability Card - Updated with Navigation logic
                 _buildSummaryCard(
                   "ROOM AVAILABILITY", 
                   "Available: 5", 
@@ -47,7 +53,7 @@ class DashboardPage extends StatelessWidget {
                   onTap: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) =>  RoomManagementPage()),
+                      MaterialPageRoute(builder: (context) => RoomManagementPage()),
                     );
                   },
                 ),
@@ -55,7 +61,6 @@ class DashboardPage extends StatelessWidget {
             ),
           ),
           
-          // Search Bar
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0),
             child: TextField(
@@ -69,7 +74,6 @@ class DashboardPage extends StatelessWidget {
             ),
           ),
 
-          // Tenant List
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
@@ -110,7 +114,6 @@ class DashboardPage extends StatelessWidget {
     );
   }
 
-  // Updated helper method to accept a VoidCallback (onTap)
   Widget _buildSummaryCard(String title, String value, Color bgColor, Color textColor, {VoidCallback? onTap}) {
     return Expanded(
       child: GestureDetector(
